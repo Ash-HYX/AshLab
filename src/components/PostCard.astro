@@ -42,11 +42,11 @@ const coverWidth = "28%";
 
 const { remarkPluginFrontmatter } = await entry.render();
 ---
-<div class:list={["card-base flex flex-col-reverse md:flex-col w-full rounded-[var(--radius-large)] overflow-hidden relative", className]} style={style}>
+<div class:list={["card-base post-preview flex flex-col-reverse md:flex-col w-full rounded-[var(--radius-large)] overflow-hidden relative", className]} style={style}>
     <div class:list={["pl-6 md:pl-9 pr-6 md:pr-2 pt-6 md:pt-7 pb-6 relative", {"w-full md:w-[calc(100%_-_52px_-_12px)]": !hasCover, "w-full md:w-[calc(100%_-_var(--coverWidth)_-_12px)]": hasCover}]}>
-		{(entry.data.pinned || entry.data.featured) && <div class="flex gap-2 mb-2 text-xs font-bold">
-			{entry.data.pinned && <span class="text-[var(--primary)]">置顶</span>}
-			{entry.data.featured && <span class="text-30">精选</span>}
+		{(entry.data.pinned || entry.data.featured) && <div class="post-flags flex gap-2 mb-2 text-xs font-bold">
+			{entry.data.pinned && <span class="pinned"><Icon name="fa6-solid:thumbtack" />置顶</span>}
+			{entry.data.featured && <span class="featured"><Icon name="fa6-solid:star" />精选</span>}
 		</div>}
         <a href={url}
            class="transition group w-full block font-bold mb-3 text-3xl text-90

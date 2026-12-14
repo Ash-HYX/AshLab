@@ -1,11 +1,11 @@
 {
-	"name": "ash-blog",
+  "name": "ash-blog",
   "type": "module",
   "version": "0.0.1",
-	"private": true,
-	"engines": {
-		"node": ">=22"
-	},
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
@@ -15,7 +15,7 @@
     "astro": "astro",
     "type-check": "tsc --noEmit --isolatedDeclarations",
     "new-post": "node scripts/new-post.js",
-		"optimize-banners": "node scripts/optimize-banners.mjs",
+    "optimize-banners": "node scripts/optimize-banners.mjs",
     "format": "biome format --write ./src",
     "lint": "biome check --write ./src",
     "preinstall": "npx only-allow pnpm"
@@ -48,6 +48,8 @@
     "overlayscrollbars": "^2.12.0",
     "pagefind": "^1.4.0",
     "photoswipe": "^5.4.4",
+    "react": "19",
+    "react-dom": "19",
     "reading-time": "^1.5.0",
     "rehype-autolink-headings": "^7.1.0",
     "rehype-components": "^0.3.0",
@@ -73,6 +75,8 @@
     "@types/hast": "^3.0.4",
     "@types/markdown-it": "^14.1.2",
     "@types/mdast": "^4.0.4",
+    "@types/react": "19",
+    "@types/react-dom": "19",
     "@types/sanitize-html": "^2.16.0",
     "postcss-import": "^16.1.1",
     "postcss-nesting": "^13.0.2"

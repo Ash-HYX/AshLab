@@ -13,7 +13,7 @@ type Petal = {
 	opacity: number;
 };
 
-let enabled = true;
+let enabled = false;
 let canvas: HTMLCanvasElement;
 let context: CanvasRenderingContext2D | null = null;
 let petals: Petal[] = [];
@@ -62,7 +62,7 @@ function drawPetal(petal: Petal) {
 	context.scale(1, 0.65);
 	context.beginPath();
 	context.ellipse(0, 0, petal.size, petal.size * 0.6, 0, 0, Math.PI * 2);
-	context.fillStyle = `rgba(244, 151, 178, ${petal.opacity})`;
+	context.fillStyle = `rgba(155, 155, 155, ${petal.opacity})`;
 	context.fill();
 	context.restore();
 }
@@ -81,11 +81,16 @@ function animate() {
 			drawPetal(petal);
 		}
 	}
-	frame = requestAnimationFrame(animate);
+	if (enabled) frame = requestAnimationFrame(animate);
 }
 
 function toggle() {
 	enabled = !enabled;
+	if (enabled) frame = requestAnimationFrame(animate);
+	else {
+		cancelAnimationFrame(frame);
+		context?.clearRect(0, 0, width, height);
+	}
 	localStorage.setItem(storageKey, String(enabled));
 }
 
@@ -94,10 +99,10 @@ onMount(() => {
 		"(prefers-reduced-motion: reduce)",
 	).matches;
 	const stored = localStorage.getItem(storageKey);
-	enabled = stored === null ? !reducedMotion : stored === "true";
+	enabled = stored === "true" && !reducedMotion;
 	resize();
 	window.addEventListener("resize", resize);
-	frame = requestAnimationFrame(animate);
+	if (enabled) frame = requestAnimationFrame(animate);
 	return () => {
 		window.removeEventListener("resize", resize);
 		cancelAnimationFrame(frame);
@@ -106,7 +111,7 @@ onMount(() => {
 </script>
 
 <canvas bind:this={canvas} aria-hidden="true" class="pointer-events-none fixed inset-0 z-40"></canvas>
-<button on:click={toggle} aria-label={enabled ? "关闭樱花效果" : "开启樱花效果"} title={enabled ? "关闭樱花效果" : "开启樱花效果"}
+<button aria-pressed={enabled} on:click={toggle} aria-label={enabled ? "关闭樱花效果" : "开启樱花效果"} title={enabled ? "关闭樱花效果" : "开启樱花效果"}
 	class:current-theme-btn={enabled}
 	class="btn-plain scale-animation relative z-50 rounded-lg w-11 h-11 active:scale-90">
 	<Icon icon={enabled ? "material-symbols:local-florist-rounded" : "material-symbols:local-florist-outline-rounded"} class="text-[1.25rem]"></Icon>

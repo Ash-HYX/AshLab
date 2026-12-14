@@ -1,0 +1,278 @@
+/* Shared by the CSS fallback, the page backdrop and the WebGL tint sampler. */
+html:root {
+    color-scheme: light;
+    --radius-large: 1.55rem;
+    --primary: #152132;
+    --body-ink: #324257;
+    --secondary: #495d74;
+    --accent: #0058bc;
+    --lagoon: #355c86;
+    --warm: #315484;
+    --page-bg: #f2f5fa;
+    --sky: #b8cce6;
+    --sea: #d5e2f4;
+    --sun: #ffffff;
+    --crest: #ffffff75;
+    --selected: #cce3ff;
+    --card-bg: #ffffffaa;
+    --float-panel-bg: #fffffff5;
+    --glass-tint: #ffffff;
+    --glass-line: #ffffffea;
+    --glint: #ffffff9c;
+    --shade: #15213218;
+}
+html:root.dark {
+    color-scheme: dark;
+    --primary: #fafcff;
+    --body-ink: #e3e9f5;
+    --secondary: #c0cadb;
+    --accent: #8ec9ff;
+    --lagoon: #aabfdc;
+    --warm: #91bffb;
+    --page-bg: #0a0d12;
+    --sky: #23354c;
+    --sea: #111820;
+    --sun: #404651;
+    --crest: #131a2475;
+    --selected: #0b305d;
+    --card-bg: #131a24aa;
+    --float-panel-bg: #131a24f5;
+    --glass-tint: #131a24;
+    --glass-line: #c4e6ff3d;
+    --glint: #bedfff13;
+    --shade: #fafcff18;
+}
+html:root, html:root.dark {
+    --btn-content: var(--accent);
+    --btn-regular-bg: color-mix(in srgb, var(--accent) 8%, transparent);
+    --btn-regular-bg-hover: color-mix(in srgb, var(--accent) 14%, transparent);
+    --btn-plain-bg-hover: var(--btn-regular-bg);
+    --btn-plain-bg-active: var(--btn-regular-bg-hover);
+    --selection-bg: color-mix(in srgb, var(--accent) 22%, var(--page-bg));
+    --inline-code-color: var(--lagoon);
+    --link-underline: color-mix(in srgb, var(--accent) 55%, transparent);
+    --link-hover: var(--accent);
+    --title-active: var(--accent);
+    --admonitions-color-tip: var(--lagoon);
+    --admonitions-color-note: var(--accent);
+    --admonitions-color-warning: var(--warm);
+    --admonitions-color-important: var(--accent);
+    --admonitions-color-caution: var(--warm);
+    --toc-btn-hover: var(--btn-regular-bg-hover);
+    --toc-btn-active: var(--btn-regular-bg-hover);
+    --toc-badge-bg: var(--btn-regular-bg);
+}
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    accent-color: var(--accent);
+}
+.glass-background {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse 71% 78% at 0% 4%, var(--sun), transparent 86%),
+        radial-gradient(ellipse 78% 85% at 104% 90%, var(--sea), transparent 88%),
+        radial-gradient(ellipse 75% 85% at 75% -8%, var(--sky), transparent),
+        radial-gradient(ellipse 60% 68% at 0% 112%, var(--sky), transparent),
+        var(--page-bg);
+}
+body :is(.card-base, .float-panel) {
+    background: linear-gradient(145deg, var(--glint), transparent 38%), var(--card-bg);
+    box-shadow: inset 0 0 0 1px var(--glass-line), inset 0 2px 3px var(--glint),
+        inset 0 -2px 5px var(--shade), 0 8px 25px -10px var(--shade);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: var(--lens-panel, blur(0px)) blur(14px);
+}
+#navbar {
+    padding: .65rem 0 0;
+}
+#navbar > .card-base {
+    border-radius: 2rem;
+    backdrop-filter: var(--lens-bar, blur(0px)) blur(12px);
+}
+#navbar .btn-plain, body .btn-regular, body input[type="text"] {
+    border-radius: 2rem;
+}
+body .float-panel, body #post-container, body .card-base.custom-md {
+    background-color: var(--float-panel-bg);
+}
+body .post-preview > a.btn-regular {
+    height: 3.25rem;
+    top: calc(50% - 1.625rem);
+    right: 1.25rem;
+    box-shadow: inset 0 1px 2px var(--glass-line), 0 4px 16px var(--shade);
+}
+.post-preview a.text-3xl {
+    font-size: clamp(1.28rem, 2vw, 1.65rem);
+    line-height: 1.45;
+    text-wrap: pretty;
+}
+.post-preview .text-black\/30 {
+    color: var(--secondary);
+}
+body :is(.post-preview, a.card-base):hover {
+    background-color: color-mix(in srgb, var(--card-bg), var(--float-panel-bg) 50%);
+}
+@media (max-width: 767px) {
+    #navbar { padding-inline: .5rem; }
+    #navbar > .card-base { padding-inline: .45rem; }
+    #navbar > .card-base > a { padding-inline: .6rem; }
+    .post-preview + .border-dashed { display: none; }
+    .post-preview { margin-bottom: .9rem; }
+}
+@media (prefers-reduced-transparency: reduce) {
+    body :is(.card-base, .float-panel), #navbar > .card-base {
+        background: var(--page-bg);
+        backdrop-filter: none;
+    }
+}
+
+html, body { overflow-x: clip; }
+@media (max-width: 767px) {
+    #main-grid { padding-inline: .5rem; }
+}
+
+#main-grid a[aria-label="Go to About Page"] {
+    width: 7rem;
+    aspect-ratio: 1;
+    margin: 1rem auto;
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px var(--glass-line), 0 6px 18px var(--shade);
+}
+#navbar nav a {
+    padding-inline: clamp(.68rem, 1.45vw, 1.25rem);
+    font-weight: 500;
+}
+#navbar :is(a[aria-current], .current-theme-btn),
+#navbar #nav-menu-panel a[aria-current] > * {
+    color: var(--accent);
+}
+#navbar :is(a[aria-current], .current-theme-btn) {
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
+    font-weight: 600;
+}
+#navbar .current-theme-btn::before { background: transparent; }
+body :is(a, button):active {
+    --primary: var(--accent);
+    color: var(--accent);
+}
+body :is(a, button, input):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+}
+#navbar #search-bar, #navbar input {
+    border-radius: 2rem;
+    caret-color: var(--accent);
+}
+.post-preview a.text-3xl::before { display: none; }
+.post-preview > a.btn-regular svg { font-size: 1.6rem; }
+
+/* The WebGL canvas takes over only after the engine paints its first frame. */
+[data-glass-host] { isolation: isolate; }
+
+#navbar nav[data-glass-host] { position: relative; }
+#navbar nav[data-glass-host] a[aria-current] { background: transparent; }
+#navbar nav[data-glass-host] a::before { display: none; }
+#navbar [data-glass-highlight] {
+    position: absolute;
+    inset: 0;
+    border-radius: 99px;
+    --glass-tint: var(--selected);
+    background: var(--glass-tint);
+    pointer-events: none;
+    box-shadow: inset 0 1px 1px #ffffff80, 0 2px 6px #0001;
+}
+#navbar nav a > div { position: relative; }
+#navbar [data-glass-moving] [data-glass-highlight] { opacity: 0; }
+#navbar [data-glass-traveling] a[aria-current] { color: var(--primary); }
+#navbar [data-glass-ready].current-theme-btn::before {
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+/* Keep the portal containing block stable while Swup replaces head styles. */
+:where([data-glass-host]) { position: relative; }
+[data-glass-host][data-glass-ready] {
+    background: transparent !important;
+    box-shadow: none !important;
+    border-color: transparent !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+#top-row {
+    position: fixed;
+    inset: 0 0 auto;
+}
+html { scroll-padding-top: 5.5rem; }
+#sidebar-sticky { top: 5.5rem; }
+
+
+body :is(.text-90, widget-layout > .font-bold, #sidebar .text-xl.font-bold) {
+    color: var(--primary);
+}
+body :is(.text-75, #categories button, #tags a), #navbar .btn-plain:not([aria-current], .current-theme-btn, :hover) {
+    color: var(--body-ink);
+}
+body :is(.text-50, .text-30, #sidebar .text-neutral-400, .post-meta) {
+    color: var(--secondary);
+}
+#navbar .btn-plain.current-theme-btn,
+#navbar .btn-plain:hover, #navbar > .card-base > a svg,
+body .custom-md a:not(.no-styling), .post-preview a:hover,
+body a.btn-card:hover .text-90, #tags a:hover, #categories button:hover {
+    color: var(--accent);
+}
+#navbar input::placeholder, #swup-container input::placeholder {
+    color: var(--secondary);
+    opacity: 1;
+}
+#navbar #search-bar:focus-within {
+    outline: 2px solid var(--accent);
+}
+body .meta-icon, .post-flags span {
+    color: var(--accent);
+    background: color-mix(in srgb, currentColor 9%, transparent);
+    border-radius: .65rem;
+}
+.post-meta .post-categories .meta-icon, #categories button .rounded-lg,
+body .post-meta > :last-child .link-lg:hover {
+    color: var(--lagoon);
+    background: color-mix(in srgb, var(--lagoon) 10%, transparent);
+}
+.post-meta > :last-child .meta-icon { color: var(--secondary); }
+.post-meta .link-lg:hover { color: var(--accent); }
+.post-flags span {
+    display: inline-flex;
+    align-items: center;
+    gap: .25rem;
+    padding: .25rem .6rem;
+    border-radius: 2rem;
+}
+.post-flags .featured { color: var(--warm); }
+.post-flags svg { font-size: .9rem; }
+#sidebar widget-layout > .font-bold::before,
+#sidebar .h-1.w-5 {
+    background: var(--accent);
+}
+#sidebar widget-layout[data-id="categories"] > .font-bold::before,
+#main-grid ol li > span.rounded-full, #main-grid .dash-line > div {
+    background: var(--lagoon);
+}
+#main-grid ol time { color: var(--lagoon); font-weight: 600; }
+#main-grid .post-preview > a.btn-regular svg,
+#main-grid a.btn-card > svg, #sidebar [rel="me"] {
+    color: var(--accent);
+}
+#sidebar [rel="me"]:last-child { color: var(--lagoon); }
+#main-grid .post-preview > a.btn-regular { --glass-tint: var(--selected); }
+#main-grid a[aria-label="Go to About Page"] {
+    box-shadow: 0 0 0 3px var(--glass-line), 0 0 0 5px var(--crest), 0 9px 22px var(--shade);
+}
+body .custom-md :is(h1,h2,h3,h4) { color: var(--primary); }
+body .custom-md { color: var(--body-ink); }
+body .custom-md blockquote { border-color: var(--lagoon); }
+body select option { background: var(--page-bg); color: var(--primary); }
+body :is(.search-result, .search-panel) mark {
+    color: var(--warm);
+    background: color-mix(in srgb, var(--warm) 10%, transparent);
+}

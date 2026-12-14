@@ -64,7 +64,7 @@ const getPageUrl = (p: number) => {
             if (p == HIDDEN)
                 return <Icon name="material-symbols:more-horiz" class="mx-1"/>;
             if (p == page.currentPage)
-                return <div class="h-11 w-11 rounded-lg bg-[var(--primary)] flex items-center justify-center
+                return <div aria-current="page" class="h-11 w-11 rounded-full bg-[var(--accent)] flex items-center justify-center
                     font-bold text-white dark:text-black/70"
                 >
                     {p}

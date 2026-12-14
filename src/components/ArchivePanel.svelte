@@ -9,11 +9,6 @@ export let tags: string[] = [];
 export let categories: string[] = [];
 export let sortedPosts: Post[] = [];
 
-const params = new URLSearchParams(window.location.search);
-tags = params.has("tag") ? params.getAll("tag") : [];
-categories = params.has("category") ? params.getAll("category") : [];
-const uncategorized = params.get("uncategorized");
-
 interface Post {
 	slug: string;
 	data: {
@@ -30,7 +25,16 @@ interface Group {
 	posts: Post[];
 }
 
-let groups: Group[] = [];
+let groups = groupPosts(tags, categories, false);
+
+// Static HTML already contains the complete archive. Legacy query filters
+// only need to run on the client when a filtered URL is opened.
+onMount(() => {
+    const params = new URLSearchParams(location.search);
+    if (params.has("tag") || params.has("category") || params.has("uncategorized")) {
+        groups = groupPosts(params.getAll("tag"), params.getAll("category"), !!params.get("uncategorized"));
+    }
+});
 
 function formatDate(date: Date) {
 	const month = (date.getMonth() + 1).toString().padStart(2, "0");
@@ -42,7 +46,7 @@ function formatTag(tagList: string[]) {
 	return tagList.map((t) => `#${t}`).join(" ");
 }
 
-onMount(async () => {
+function groupPosts(tags: string[], categories: string[], uncategorized: boolean): Group[] {
 	let filteredPosts: Post[] = sortedPosts;
 
 	if (tags.length > 0) {
@@ -89,8 +93,8 @@ onMount(async () => {
 
 	groupedPostsArray.sort((a, b) => b.year - a.year);
 
-	groups = groupedPostsArray;
-});
+	return groupedPostsArray;
+}
 </script>
 
 <div class="card-base px-8 py-6">
@@ -127,7 +131,7 @@ onMount(async () => {
                         <div class="w-[15%] md:w-[10%] relative dash-line h-full flex items-center">
                             <div
                                     class="transition-all mx-auto w-1 h-1 rounded group-hover:h-5
-                       bg-[oklch(0.5_0.05_var(--hue))] group-hover:bg-[var(--primary)]
+                       bg-[oklch(0.5_0_0)] group-hover:bg-[var(--primary)]
                        outline outline-4 z-50
                        outline-[var(--card-bg)]
                        group-hover:outline-[var(--btn-plain-bg-hover)]

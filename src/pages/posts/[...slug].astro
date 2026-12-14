@@ -53,9 +53,14 @@ const relatedPosts = allPosts
 	)
 	.slice(0, 3)
 	.map((item) => item.post);
-const { Content, headings } = await entry.render();
-
-const { remarkPluginFrontmatter } = await entry.render();
+const { Content, headings, remarkPluginFrontmatter } = await entry.render();
+const course = postSlug.match(/^(.+-lecture-)(\d+)$/);
+const lessons = course ? allPosts
+    .filter(post => getPostSlug(post).match(/^(.+-lecture-)\d+$/)?.[1] === course[1])
+    .sort((a,b) => Number(getPostSlug(a).slice(course[1].length)) -
+                   Number(getPostSlug(b).slice(course[1].length))) : [];
+const lessonIndex = lessons.findIndex(post => getPostSlug(post) === postSlug);
+const courseTitle = entry.data.title.split(/\s+Lecture\s+/i)[0];
 
 const jsonLd = {
 	"@context": "https://schema.org",
@@ -82,7 +87,7 @@ const jsonLd = {
             {}
         ]}>
             <!-- word count and reading time -->
-            <div class="flex flex-row text-black/30 dark:text-white/30 gap-5 mb-3 transition onload-animation">
+            <div class="flex flex-wrap text-50 gap-x-4 gap-y-2 mb-3 transition onload-animation">
                 <div class="flex flex-row items-center">
                     <div class="transition h-6 w-6 rounded-md bg-black/5 dark:bg-white/10 text-black/50 dark:text-white/50 flex items-center justify-center mr-2">
                         <Icon name="material-symbols:notes-rounded"></Icon>
@@ -132,6 +137,23 @@ const jsonLd = {
                 <ImageWrapper id="post-cover" src={postImage} basePath={path.join("content/posts/", getDir(entry.id))} class="mb-8 rounded-xl banner-container onload-animation"/>
             }
 
+
+            {lessons.length > 1 && <details class="lesson-list" data-pagefind-ignore>
+                <summary>
+                    <Icon name="material-symbols:book-2-outline-rounded" />
+                    <strong>{courseTitle} · 全部课程</strong>
+                    <span>第 {lessonIndex + 1} / {lessons.length} 讲</span>
+                    <Icon name="material-symbols:chevron-right-rounded" />
+                </summary>
+                <nav aria-label="系列课程">
+                    {lessons.map((lesson, i) => (
+                        <a href={getPostUrlBySlug(getPostSlug(lesson))} aria-current={i === lessonIndex ? "page" : undefined}>
+                            <b>{String(i + 1).padStart(2, "0")}</b>
+                            {lesson.data.title.replace(/^.*?Lecture\s+\d+[：:]\s*/i, "")}
+                        </a>
+                    ))}
+                </nav>
+            </details>}
 
             <Markdown class="mb-6 markdown-content onload-animation">
                 <Content />

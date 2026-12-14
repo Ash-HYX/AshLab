@@ -1,0 +1,32 @@
+<div class="glass-background" aria-hidden="true"></div>
+<svg width="0" height="0" aria-hidden="true" class="absolute pointer-events-none">
+    {["bar", "panel"].map(kind => (
+        <filter id={`lens-${kind}`} x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+            <feImage width="100%" height="100%" preserveAspectRatio="none" result="map" />
+            <feDisplacementMap in="SourceGraphic" in2="map" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+    ))}
+</svg>
+
+<script>
+    // https://github.com/bilalgursen/liquid-glass @ ce60ac1 (MIT)
+    import { createRefractionMap } from "../vendor/liquid-glass/refractionMap";
+
+    // Share two small textures across routes, including very long articles.
+    function prepareLens(kind: string, width: number, height: number) {
+        const filter = document.getElementById(`lens-${kind}`);
+        const map = createRefractionMap("rounded", width, height, 16, 0.085,
+            { width: 160, height: 160 });
+        if (!filter || !map) return;
+        filter.querySelector("feImage")?.setAttribute("href", map.href);
+        filter.querySelector("feDisplacementMap")?.setAttribute("scale", String(map.scale));
+        document.documentElement.style.setProperty(`--lens-${kind}`, `url("#lens-${kind}")`);
+    }
+    if (CSS.supports("backdrop-filter", "url(#lens-bar) blur(1px)")) {
+        prepareLens("bar", 640, 40);
+        prepareLens("panel", 360, 160);
+    }
+    if (!matchMedia("(prefers-reduced-transparency: reduce)").matches) {
+        import("../scripts/liquid-glass").then(({ mountGlass }) => mountGlass());
+    }
+</script>

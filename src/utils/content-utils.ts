@@ -34,11 +34,16 @@ async function getRawSortedPosts() {
 		return import.meta.env.PROD ? isPublished(data) : true;
 	});
 
+	const byTitle = new Intl.Collator("zh-CN", { numeric: true });
 	const sorted = allBlogPosts.sort((a, b) => {
 		if (a.data.pinned !== b.data.pinned) return a.data.pinned ? -1 : 1;
 		const dateA = new Date(a.data.published);
 		const dateB = new Date(b.data.published);
-		return dateA > dateB ? -1 : 1;
+		// Same-day course imports must keep their numeric lecture order.
+        return dateB.getTime() - dateA.getTime() ||
+            Number(b.data.featured) - Number(a.data.featured) ||
+            byTitle.compare(a.data.title, b.data.title) ||
+            getPostSlug(a).localeCompare(getPostSlug(b));
 	});
 	return sorted;
 }

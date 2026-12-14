@@ -1,9 +1,18 @@
-/* Page transition animations with Swup */
-html.is-changing .transition-swup-fade {
-    @apply transition-all duration-200
+/* Swup keeps the old content visible until the replacement is ready.
+   Skip the staggered initial entrance on every subsequent visit. */
+html[data-route-change] main .onload-animation {
+    animation: none;
+    opacity: 1;
 }
-html.is-animating .transition-swup-fade {
-    @apply opacity-0 translate-y-4
+@media (prefers-reduced-motion: no-preference) {
+    html[data-route-change] #swup-container {
+        animation: content-arrive 180ms cubic-bezier(.2,.75,.25,1);
+    }
+    html[data-route-change="back"] { --entry-x: -10px; }
+}
+@keyframes content-arrive {
+    from { transform: translateX(var(--entry-x, 10px)); opacity: .88; }
+    to { transform: none; opacity: 1; }
 }
 
 /* Fade-in animations for components */

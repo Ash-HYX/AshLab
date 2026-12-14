@@ -18,11 +18,11 @@ export const siteConfig: SiteConfig = {
 	subtitle: "不诱于誉，不恐于诽，率道而行，端然正己。",
 	lang: "zh_CN",
 	themeColor: {
-		hue: 345,
+		hue: 255,
 		fixed: true,
 	},
 	banner: {
-		enable: true,
+		enable: false,
 		src: bannerSources[0],
 		sources: bannerSources,
 		position: "center", // Equivalent to object-position, only supports 'top', 'center', 'bottom'. 'center' by default
